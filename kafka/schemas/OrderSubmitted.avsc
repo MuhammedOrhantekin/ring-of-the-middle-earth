@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "OrderSubmitted",
+  "namespace": "rotr",
+  "fields": [
+    {"name": "playerId",  "type": "string"},
+    {"name": "unitId",    "type": "string"},
+    {"name": "orderType", "type": "string"},
+    {"name": "payload",   "type": "bytes"},
+    {"name": "turn",      "type": "int"},
+    {"name": "timestamp", "type": "long"}
+  ]
+}

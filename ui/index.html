@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ring of the Middle Earth</title>
+  <link rel="stylesheet" href="style.css?v=actions-4" />
+</head>
+<body>
+  <!-- Top bar: player perspective, turn state, and manual game controls. -->
+  <header>
+    <h1>Ring of the Middle Earth</h1>
+    <div class="header-controls">
+      <label>Oyuncu:
+        <select id="playerSelect">
+          <option value="LIGHT">LIGHT (Free Peoples)</option>
+          <option value="DARK">DARK (Shadow)</option>
+        </select>
+      </label>
+      <span class="badge" id="turnBadge">Tur -</span>
+      <span class="badge" id="turnCountdown" title="Sonraki tura kalan süre">-- sn</span>
+      <span class="badge" id="sseStatus">SSE: disconnected</span>
+      <button id="startGameBtn">Start Game</button>
+      <button id="endTurnBtn" title="Turu sonlandır ve sıradakine geç">Turu Bitir</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Map pane owns the interactive SVG, tooltips, target prompt, and order popover. -->
+    <section class="map-pane" aria-label="Middle Earth map">
+      <div id="mapHost"><div class="map-loading">Loading map...</div></div>
+      <div id="mapTooltip" class="tooltip hidden"></div>
+      <div id="targetPrompt" class="target-prompt hidden">
+        <span id="targetPromptText"></span>
+        <button id="targetPromptDone" class="small" type="button">Bitti</button>
+        <button id="targetPromptCancel" class="small ghost" type="button">İptal</button>
+      </div>
+
+      <div id="regionPopover" class="region-popover hidden">
+        <header class="popover-header">
+          <div>
+            <h2 id="popRegionTitle">Region</h2>
+            <p id="popRegionMeta" class="meta"></p>
+          </div>
+          <button id="popCloseBtn" class="icon-btn" aria-label="close">x</button>
+        </header>
+
+        <section class="popover-section">
+          <h3>Bu şehirdeki karakterler</h3>
+          <ul id="popUnitsList" class="units-list"></ul>
+        </section>
+
+        <section id="popOrderSection" class="popover-section hidden">
+          <h3>Emir ver</h3>
+          <div class="selected-unit-card" id="selectedUnitCard"></div>
+          <div id="actionCards" class="action-cards"></div>
+          <p class="hint" id="orderInstruction"></p>
+          <div id="paramDisplay" class="param-display"></div>
+          <div id="orderSummary" class="order-summary hidden"></div>
+          <div class="order-buttons">
+            <button id="submitOrderBtn" disabled>Onayla</button>
+            <button id="cancelOrderBtn" class="ghost">Temizle</button>
+          </div>
+          <p class="hint" id="orderHint"></p>
+        </section>
+      </div>
+
+      <div id="gameOverlay" class="game-overlay hidden">
+        <div class="game-overlay-card">
+          <h2>Başlamak için <em>Start Game</em> düğmesine bas</h2>
+          <p>Olay akışı için LIGHT ve DARK oyuncuları bağlı olmalı.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sidebar is intentionally read-only: analysis output and live event trace. -->
+    <aside id="sidebar" class="sidebar-pane">
+      <section id="analysisPanel" class="side-section">
+        <h3>Analysis</h3>
+        <div class="analysis-buttons">
+          <button id="routesBtn">Pipeline 1 - Route Risk (LIGHT)</button>
+          <button id="interceptBtn">Pipeline 2 - Intercept (DARK)</button>
+        </div>
+        <pre id="analysisOutput" class="output-box"></pre>
+      </section>
+
+      <section id="eventsPanel" class="side-section events-section">
+        <header class="events-header">
+          <h3>Live Events</h3>
+          <label class="auto-scroll"><input type="checkbox" id="autoScroll" checked> auto-scroll</label>
+          <button id="clearEventsBtn" class="small">clear</button>
+        </header>
+        <ul id="eventsList"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ui-config.js defines labels/order schemas; game.js consumes them. -->
+  <script src="ui-config.js?v=actions-4"></script>
+  <script src="game.js?v=actions-4"></script>
+</body>
+</html>

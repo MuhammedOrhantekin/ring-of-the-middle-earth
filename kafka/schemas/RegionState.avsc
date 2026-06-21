@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "RegionState",
+  "namespace": "rotr",
+  "doc": "Current mutable state of one region. Produced by the game engine to game.events.region (keyed by regionId). RegionKTable consumes the latest value. Co-exists with RegionControlChanged / BattleResolved on the same topic (subject compatibility = NONE).",
+  "fields": [
+    {"name": "regionId",     "type": "string"},
+    {"name": "control",      "type": "string"},
+    {"name": "threatLevel",  "type": "int", "default": 0},
+    {"name": "fortified",    "type": "boolean", "default": false},
+    {"name": "fortifyTurns", "type": "int", "default": 0},
+    {"name": "turn",         "type": "int"},
+    {"name": "timestamp",    "type": "long"}
+  ]
+}

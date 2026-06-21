@@ -1,0 +1,22 @@
+{
+  "type": "record",
+  "name": "UnitSnapshot",
+  "namespace": "rotr",
+  "doc": "Current mutable state of one unit. Produced by the game engine to game.events.unit (keyed by unitId) so that the UnitKTable always reflects the latest unit state. Co-exists with UnitMoved on the same topic (subject compatibility = NONE).",
+  "fields": [
+    {"name": "unitId",          "type": "string"},
+    {"name": "side",            "type": "string"},
+    {"name": "unitClass",       "type": "string"},
+    {"name": "currentRegion",   "type": "string"},
+    {"name": "currentStrength", "type": "int"},
+    {"name": "status",          "type": "string"},
+    {"name": "cooldownCounter", "type": "int", "default": 0},
+    {"name": "respawnCounter",  "type": "int", "default": 0},
+    {"name": "disabled",        "type": "boolean", "default": false},
+    {"name": "route",              "type": {"type": "array", "items": "string"}, "default": []},
+    {"name": "routeIdx",           "type": "int", "default": 0},
+    {"name": "traversalTurnsLeft", "type": "int", "default": 0},
+    {"name": "turn",               "type": "int"},
+    {"name": "timestamp",       "type": "long"}
+  ]
+}

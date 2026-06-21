@@ -1,0 +1,17 @@
+{
+  "type": "record",
+  "name": "OrderValidated",
+  "namespace": "rotr",
+  "doc": "V3 of OrderValidated. Adds threatenedPaths[] and blockedPaths[] populated by Topology 2 (route risk enrichment, Part 2 §12). BACKWARD-compatible with V2: both arrays are nullable with default null, so V1/V2 consumers keep working.",
+  "fields": [
+    {"name": "playerId",        "type": "string"},
+    {"name": "unitId",          "type": "string"},
+    {"name": "orderType",       "type": "string"},
+    {"name": "payload",         "type": "bytes"},
+    {"name": "turn",            "type": "int"},
+    {"name": "timestamp",       "type": "long"},
+    {"name": "routeRiskScore",  "type": ["null", "int"], "default": null},
+    {"name": "threatenedPaths", "type": ["null", {"type": "array", "items": "string"}], "default": null},
+    {"name": "blockedPaths",    "type": ["null", {"type": "array", "items": "string"}], "default": null}
+  ]
+}

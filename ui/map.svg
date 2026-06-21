@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 130 1300 670" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background-color: #f8f5eb; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-opacity="0.25" />
+    </filter>
+    <filter id="box-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.15" />
+    </filter>
+    <filter id="rb-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b" />
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <g id="icon-plains">
+      <path d="M-8 4 L8 4 M-5 4 L-7 -2 M0 4 L0 -4 M5 4 L7 -2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="icon-swamp">
+      <path d="M-10 1 Q-5 -3 0 1 T10 1 M-8 6 Q-4 2 1 6 T9 6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="icon-mountains">
+      <path d="M-12 6 L-4 -8 L2 2 M-2 6 L6 -10 L14 6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="icon-forest">
+      <path d="M0 -10 L-7 2 L-3 2 L-9 12 L9 12 L3 2 L7 2 Z" fill="#fff"/>
+    </g>
+    <g id="icon-fortress">
+      <path d="M-9 -6 L-9 8 L9 8 L9 -6 L5 -6 L5 -2 L-5 -2 L-5 -6 Z" fill="#fff"/>
+    </g>
+    <g id="icon-volcanic">
+      <path d="M-11 8 L-4 -4 L4 -4 L11 8 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M-3 -8 Q0 -13 3 -8" fill="none" stroke="#ffdd59" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#f8f5eb" />
+
+  <g id="map-content" transform="translate(0, 50)">
+
+    <g id="paths" stroke-linecap="round" stroke-linejoin="round">
+      <line data-path-id="shire-to-bree"             data-from="the-shire"    data-to="bree"          data-cost="1" class="map-path" x1="100"  y1="250" x2="250"  y2="250" stroke="#888" stroke-width="3" />
+      <line data-path-id="bree-to-weathertop"        data-from="bree"         data-to="weathertop"    data-cost="1" class="map-path" x1="250"  y1="250" x2="400"  y2="150" stroke="#888" stroke-width="3" />
+      <line data-path-id="bree-to-rivendell"         data-from="bree"         data-to="rivendell"     data-cost="2" class="map-path dashed" x1="250"  y1="250" x2="550"  y2="150" stroke="#555" stroke-width="4" stroke-dasharray="8,8" />
+      <line data-path-id="weathertop-to-rivendell"   data-from="weathertop"   data-to="rivendell"     data-cost="1" class="map-path" x1="400"  y1="150" x2="550"  y2="150" stroke="#888" stroke-width="3" />
+      <line data-path-id="rivendell-to-moria"        data-from="rivendell"    data-to="moria"         data-cost="2" class="map-path dashed" x1="550"  y1="150" x2="600"  y2="300" stroke="#555" stroke-width="4" stroke-dasharray="8,8" />
+      <line data-path-id="rivendell-to-lothlorien"   data-from="rivendell"    data-to="lothlorien"    data-cost="2" class="map-path dashed" x1="550"  y1="150" x2="700"  y2="300" stroke="#555" stroke-width="4" stroke-dasharray="8,8" />
+      <line data-path-id="moria-to-lothlorien"       data-from="moria"        data-to="lothlorien"    data-cost="1" class="map-path" x1="600"  y1="300" x2="700"  y2="300" stroke="#888" stroke-width="3" />
+      <line data-path-id="lothlorien-to-emyn-muil"   data-from="lothlorien"   data-to="emyn-muil"     data-cost="1" class="map-path" x1="700"  y1="300" x2="850"  y2="350" stroke="#888" stroke-width="3" />
+      <line data-path-id="lothlorien-to-rohan-plains" data-from="lothlorien"  data-to="rohan-plains"  data-cost="1" class="map-path" x1="700"  y1="300" x2="650"  y2="500" stroke="#888" stroke-width="3" />
+      <line data-path-id="rohan-plains-to-fangorn"   data-from="rohan-plains" data-to="fangorn"       data-cost="1" class="map-path" x1="650"  y1="500" x2="500"  y2="450" stroke="#888" stroke-width="3" />
+      <line data-path-id="rohan-plains-to-edoras"    data-from="rohan-plains" data-to="edoras"        data-cost="1" class="map-path" x1="650"  y1="500" x2="650"  y2="650" stroke="#888" stroke-width="3" />
+      <line data-path-id="rohan-plains-to-minas-tirith" data-from="rohan-plains" data-to="minas-tirith" data-cost="2" class="map-path dashed" x1="650"  y1="500" x2="850"  y2="650" stroke="#555" stroke-width="4" stroke-dasharray="8,8" />
+      <line data-path-id="fangorn-to-isengard"       data-from="fangorn"      data-to="isengard"      data-cost="1" class="map-path" x1="500"  y1="450" x2="350"  y2="650" stroke="#888" stroke-width="3" />
+      <line data-path-id="isengard-to-rohan-plains"  data-from="isengard"     data-to="rohan-plains"  data-cost="1" class="map-path" x1="350"  y1="650" x2="650"  y2="500" stroke="#888" stroke-width="3" />
+      <line data-path-id="edoras-to-helms-deep"      data-from="edoras"       data-to="helms-deep"    data-cost="1" class="map-path" x1="650"  y1="650" x2="500"  y2="700" stroke="#888" stroke-width="3" />
+      <line data-path-id="helms-deep-to-isengard"    data-from="helms-deep"   data-to="isengard"      data-cost="1" class="map-path" x1="500"  y1="700" x2="350"  y2="650" stroke="#888" stroke-width="3" />
+      <line data-path-id="emyn-muil-to-dead-marshes" data-from="emyn-muil"    data-to="dead-marshes"  data-cost="1" class="map-path" x1="850"  y1="350" x2="1000" y2="250" stroke="#888" stroke-width="3" />
+      <line data-path-id="emyn-muil-to-ithilien"     data-from="emyn-muil"    data-to="ithilien"      data-cost="2" class="map-path dashed" x1="850"  y1="350" x2="1000" y2="450" stroke="#555" stroke-width="4" stroke-dasharray="8,8" />
+      <line data-path-id="dead-marshes-to-ithilien"  data-from="dead-marshes" data-to="ithilien"      data-cost="1" class="map-path" x1="1000" y1="250" x2="1000" y2="450" stroke="#888" stroke-width="3" />
+      <line data-path-id="dead-marshes-to-mordor"    data-from="dead-marshes" data-to="mordor"        data-cost="2" class="map-path dashed" x1="1000" y1="250" x2="1150" y2="250" stroke="#555" stroke-width="4" stroke-dasharray="8,8" />
+      <line data-path-id="ithilien-to-minas-tirith"  data-from="ithilien"     data-to="minas-tirith"  data-cost="1" class="map-path" x1="1000" y1="450" x2="850"  y2="650" stroke="#888" stroke-width="3" />
+      <line data-path-id="ithilien-to-osgiliath"     data-from="ithilien"     data-to="osgiliath"     data-cost="1" class="map-path" x1="1000" y1="450" x2="1000" y2="650" stroke="#888" stroke-width="3" />
+      <line data-path-id="ithilien-to-cirith-ungol"  data-from="ithilien"     data-to="cirith-ungol"  data-cost="2" class="map-path dashed" x1="1000" y1="450" x2="1150" y2="450" stroke="#555" stroke-width="4" stroke-dasharray="8,8" />
+      <line data-path-id="minas-tirith-to-osgiliath" data-from="minas-tirith" data-to="osgiliath"     data-cost="1" class="map-path" x1="850"  y1="650" x2="1000" y2="650" stroke="#888" stroke-width="3" />
+      <line data-path-id="osgiliath-to-minas-morgul" data-from="osgiliath"    data-to="minas-morgul"  data-cost="1" class="map-path" x1="1000" y1="650" x2="1150" y2="650" stroke="#888" stroke-width="3" />
+      <line data-path-id="minas-morgul-to-cirith-ungol" data-from="minas-morgul" data-to="cirith-ungol" data-cost="1" class="map-path" x1="1150" y1="650" x2="1150" y2="450" stroke="#888" stroke-width="3" />
+      <line data-path-id="minas-morgul-to-mordor"    data-from="minas-morgul" data-to="mordor"        data-cost="1" class="map-path" x1="1150" y1="650" x2="1150" y2="250" stroke="#888" stroke-width="3" />
+      <line data-path-id="cirith-ungol-to-mordor"    data-from="cirith-ungol" data-to="mordor"        data-cost="1" class="map-path" x1="1150" y1="450" x2="1150" y2="250" stroke="#888" stroke-width="3" />
+      <line data-path-id="cirith-ungol-to-mount-doom" data-from="cirith-ungol" data-to="mount-doom"   data-cost="2" class="map-path dashed" x1="1150" y1="450" x2="1300" y2="350" stroke="#555" stroke-width="4" stroke-dasharray="8,8" />
+      <line data-path-id="mordor-to-mount-doom"      data-from="mordor"       data-to="mount-doom"    data-cost="1" class="map-path" x1="1150" y1="250" x2="1300" y2="350" stroke="#888" stroke-width="3" />
+      <line data-path-id="shire-to-tharbad"          data-from="the-shire"    data-to="tharbad"       data-cost="2" class="map-path dashed" x1="100"  y1="250" x2="250"  y2="400" stroke="#555" stroke-width="4" stroke-dasharray="8,8" />
+      <line data-path-id="bree-to-tharbad"           data-from="bree"         data-to="tharbad"       data-cost="1" class="map-path" x1="250"  y1="250" x2="250"  y2="400" stroke="#888" stroke-width="3" />
+      <line data-path-id="tharbad-to-fords-of-isen"  data-from="tharbad"      data-to="fords-of-isen" data-cost="2" class="map-path dashed" x1="250"  y1="400" x2="350"  y2="550" stroke="#555" stroke-width="4" stroke-dasharray="8,8" />
+      <line data-path-id="fords-of-isen-to-isengard" data-from="fords-of-isen" data-to="isengard"     data-cost="1" class="map-path" x1="350"  y1="550" x2="350"  y2="650" stroke="#888" stroke-width="3" />
+      <line data-path-id="fords-of-isen-to-helms-deep" data-from="fords-of-isen" data-to="helms-deep" data-cost="1" class="map-path" x1="350"  y1="550" x2="500"  y2="700" stroke="#888" stroke-width="3" />
+      <line data-path-id="fords-of-isen-to-edoras"   data-from="fords-of-isen" data-to="edoras"       data-cost="1" class="map-path" x1="350"  y1="550" x2="650"  y2="650" stroke="#888" stroke-width="3" />
+      <line data-path-id="edoras-to-minas-tirith"    data-from="edoras"       data-to="minas-tirith"  data-cost="2" class="map-path dashed" x1="650"  y1="650" x2="850"  y2="650" stroke="#555" stroke-width="4" stroke-dasharray="8,8" />
+    </g>
+
+    <g id="nodes">
+
+      <g data-region-id="the-shire" class="region-node" transform="translate(100,250)">
+        <rect x="-45" y="-50" width="90" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="-31" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">The Shire</text>
+        <circle class="region-circle" r="20" fill="#4b7bec" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-plains" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="bree" class="region-node" transform="translate(250,250)">
+        <rect x="-35" y="-50" width="70" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="-31" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Bree</text>
+        <circle class="region-circle" r="20" fill="#a5b1c2" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-plains" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="tharbad" class="region-node" transform="translate(250,400)">
+        <rect x="-45" y="24" width="90" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="43" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Tharbad</text>
+        <circle class="region-circle" r="20" fill="#a5b1c2" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-swamp" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="weathertop" class="region-node" transform="translate(400,150)">
+        <rect x="-55" y="-50" width="110" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="-31" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Weathertop</text>
+        <circle class="region-circle" r="20" fill="#a5b1c2" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-mountains" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="rivendell" class="region-node" transform="translate(550,150)">
+        <rect x="-45" y="-50" width="90" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="-31" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Rivendell</text>
+        <circle class="region-circle" r="20" fill="#4b7bec" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-mountains" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="fangorn" class="region-node" transform="translate(500,450)">
+        <rect x="-45" y="-50" width="90" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="-31" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Fangorn</text>
+        <circle class="region-circle" r="20" fill="#4b7bec" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-forest" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="fords-of-isen" class="region-node" transform="translate(350,550)">
+        <rect x="-130" y="-14" width="105" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="-77.5" y="5" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Fords of Isen</text>
+        <circle class="region-circle" r="20" fill="#a5b1c2" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-plains" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="rohan-plains" class="region-node" transform="translate(650,500)">
+        <rect x="-55" y="-50" width="110" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="-31" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Rohan Plains</text>
+        <circle class="region-circle" r="20" fill="#4b7bec" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-plains" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="moria" class="region-node" transform="translate(600,300)">
+        <rect x="-35" y="24" width="70" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="43" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Moria</text>
+        <circle class="region-circle" r="20" fill="#a5b1c2" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-mountains" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="helms-deep" class="region-node" transform="translate(500,700)">
+        <rect x="-50" y="24" width="100" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="43" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Helm's Deep</text>
+        <circle class="region-circle" r="20" fill="#4b7bec" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-fortress" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="isengard" class="region-node" transform="translate(350,650)">
+        <rect x="-45" y="24" width="90" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="43" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Isengard</text>
+        <circle class="region-circle" r="20" fill="#eb3b5a" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-fortress" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="edoras" class="region-node" transform="translate(650,650)">
+        <rect x="-40" y="24" width="80" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="43" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Edoras</text>
+        <circle class="region-circle" r="20" fill="#4b7bec" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-plains" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="lothlorien" class="region-node" transform="translate(700,300)">
+        <rect x="-45" y="-50" width="90" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="-31" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Lothlórien</text>
+        <circle class="region-circle" r="20" fill="#4b7bec" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-forest" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="dead-marshes" class="region-node" transform="translate(1000,250)">
+        <rect x="-60" y="-50" width="120" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="-31" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Dead Marshes</text>
+        <circle class="region-circle" r="20" fill="#a5b1c2" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-swamp" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="emyn-muil" class="region-node" transform="translate(850,350)">
+        <rect x="-45" y="24" width="90" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="43" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Emyn Muil</text>
+        <circle class="region-circle" r="20" fill="#a5b1c2" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-mountains" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="minas-tirith" class="region-node" transform="translate(850,650)">
+        <rect x="-50" y="24" width="100" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="43" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Minas Tirith</text>
+        <circle class="region-circle" r="20" fill="#4b7bec" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-fortress" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="ithilien" class="region-node" transform="translate(1000,450)">
+        <rect x="15" y="-45" width="75" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="52.5" y="-26" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Ithilien</text>
+        <circle class="region-circle" r="20" fill="#a5b1c2" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-forest" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="osgiliath" class="region-node" transform="translate(1000,650)">
+        <rect x="-45" y="24" width="90" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="43" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Osgiliath</text>
+        <circle class="region-circle" r="20" fill="#a5b1c2" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-plains" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="minas-morgul" class="region-node" transform="translate(1150,650)">
+        <rect x="-55" y="24" width="110" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="43" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Minas Morgul</text>
+        <circle class="region-circle" r="20" fill="#eb3b5a" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-fortress" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="cirith-ungol" class="region-node" transform="translate(1150,450)">
+        <rect x="15" y="15" width="105" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="67.5" y="34" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Cirith Ungol</text>
+        <circle class="region-circle" r="20" fill="#eb3b5a" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-mountains" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="mordor" class="region-node" transform="translate(1150,250)">
+        <rect x="-40" y="-50" width="80" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="-31" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Mordor</text>
+        <circle class="region-circle" r="20" fill="#eb3b5a" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-volcanic" />
+        <g class="badge-holder"></g>
+      </g>
+
+      <g data-region-id="mount-doom" class="region-node" transform="translate(1300,350)">
+        <rect x="-55" y="-50" width="110" height="28" rx="6" fill="#ffffff" stroke="#dcdde1" stroke-width="2" filter="url(#box-shadow)"/>
+        <text x="0" y="-31" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">Mount Doom</text>
+        <circle class="region-circle" r="20" fill="#eb3b5a" stroke="#ffffff" stroke-width="3" filter="url(#shadow)" />
+        <use href="#icon-volcanic" />
+        <g class="badge-holder"></g>
+      </g>
+    </g>
+
+    <g id="overlays"></g>
+  </g>
+
+</svg>

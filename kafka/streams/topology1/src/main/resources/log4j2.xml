@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <!-- Container-friendly stdout logging. -->
+    <Console name="STDOUT" target="SYSTEM_OUT">
+      <PatternLayout pattern="%d{ISO8601} %-5p [%t] %c{1} - %m%n"/>
+    </Console>
+  </Appenders>
+  <Loggers>
+    <!-- Kafka internals stay quieter; project logs remain visible. -->
+    <Logger name="org.apache.kafka"  level="WARN"/>
+    <Logger name="org.apache.kafka.streams" level="INFO"/>
+    <Logger name="rotr"              level="INFO"/>
+    <Root level="INFO">
+      <AppenderRef ref="STDOUT"/>
+    </Root>
+  </Loggers>
+</Configuration>

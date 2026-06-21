@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "RouteComplete",
+  "namespace": "rotr",
+  "fields": [
+    {"name": "unitId",    "type": "string"},
+    {"name": "region",    "type": "string"},
+    {"name": "turn",      "type": "int"},
+    {"name": "timestamp", "type": "long"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "PathState",
+  "namespace": "rotr",
+  "doc": "Current mutable state of one path. Produced by the game engine to game.events.path (keyed by pathId). PathKTable consumes the latest value. Co-exists with PathStatusChanged / PathCorrupted on the same topic (subject compatibility = NONE).",
+  "fields": [
+    {"name": "pathId",            "type": "string"},
+    {"name": "status",            "type": "string"},
+    {"name": "surveillanceLevel", "type": "int", "default": 0},
+    {"name": "tempOpenTurns",     "type": "int", "default": 0},
+    {"name": "blockedBy",         "type": "string", "default": ""},
+    {"name": "turn",              "type": "int"},
+    {"name": "timestamp",         "type": "long"}
+  ]
+}

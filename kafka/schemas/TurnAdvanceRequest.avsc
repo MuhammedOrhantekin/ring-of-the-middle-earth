@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "TurnAdvanceRequest",
+  "namespace": "rotr",
+  "fields": [
+    {"name": "type",      "type": "string"},
+    {"name": "turn",      "type": "int"},
+    {"name": "timestamp", "type": "long"}
+  ]
+}

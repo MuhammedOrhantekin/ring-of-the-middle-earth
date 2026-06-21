@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "SessionState",
+  "namespace": "rotr",
+  "doc": "Compacted session-level state. Key for this record on game.session is the literal string 'current'. The TurnKTable in Topology 1 reads currentTurn from this record.",
+  "fields": [
+    {"name": "gameId",      "type": "string"},
+    {"name": "currentTurn", "type": "int"},
+    {"name": "phase",       "type": "string", "default": "RUNNING"},
+    {"name": "timestamp",   "type": "long"}
+  ]
+}
